@@ -1,4 +1,4 @@
-# Handoff — 2026-11-28 · PR 84 (Phase 3 plan) open for Bob; CI passed; asked Charlie plan section 7 (19 questions), not yet answered
+# Handoff — 2026-11-29 · PR 84 Round 1 fixed and pushed (`5c3334c`), CI passed; ready for `review 84`
 
 > In-flight state only. Never committed. Updated after every decision, owner answer, verification,
 > commit and PR change (roles/builder.md §11), not only at session end. Redact per START.md.
@@ -10,7 +10,7 @@
 - Active plan (draft, PR 84): `docs/superpowers/plans/2026-11-28-phase-3-customers-team.md`. Build worktree `.agent/worktrees/build-docs-phase-3-plan`. Log worktree: `.agent/worktrees/agent-logs`.
 
 ## 1. Current PR / branch
-- PR 84 https://github.com/mortarhaus/CRM/pull/84, branch `docs/phase-3-plan`, base `83cea46`, head `6e15f54c4518ecc629efc0bcf5f69d6aa68e023c` (commits `5fd4f78`, `6e15f54`). Documents only: plan, DECISIONS entry, CLAUDE.md status line. CI run 46154989074 passed 2026-11-28 on `6e15f54` (checks, audit, secret scan, changed files; image and E2E skipped, documents only); PR body UNI-07 and UNI-13 rows filled.
+- PR 84 https://github.com/mortarhaus/CRM/pull/84, branch `docs/phase-3-plan`, base `83cea46`, head `5c3334c67853f35cd4035668ade496690f415919` (commits `5fd4f78`, `6e15f54`, `5c3334c` Review R1 fix). Documents only: plan, DECISIONS entry, CLAUDE.md status line. CI run 46202802151 passed 2026-11-29 on `5c3334c` (checks, audit, secret scan, changed files; image and E2E skipped, documents only); PR body rewritten for Round 2 (findings table, G6, rows), UNI-07 and UNI-13 cite that run.
 - Repo `mortarhaus/CRM` made PUBLIC 2026-11-28 for PR 84; make private in `merged 84`.
 - Last merged: PR 83 2026-11-28T13:25:33Z, merge `83cea4691808c047151974f688a9f5719d3086a6`, no gate breach, log on agent-logs (`e9914b3`). Log gate clear.
 - GitHub order: push first, then make public.
@@ -29,6 +29,8 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 | `docker/sync-import.sh` | untracked, not mine | `9f2c1205bbf77be1c82eded28974f9f3f1d648b8` |
 
 ## 4. Just finished
+2026-11-29 `fix` complete: all five Round 1 findings addressed in `5c3334c` (plan 413 lines): gate G6 + section 0.3 admission proposal (`inviteAction()`, anonymous cookie-only `invite.continue`), section 0.2 token/delivery lifecycle (proposal, assumes Q8 B), section 0.1 audit allow-list + posted search, CSV grouping + server preview (PR 4a/4b), Q10 before PR 1 + fixed purge keys; new questions Q20, Q21; Q6, Q14, Q15 extended. Builder corrected four points in the sub-agent's revision after checking code and the Resend idempotency page: `__Host-` cookie with a path and set during render; provider 409 treated as sent; `next dev` logs server function arguments (`logging.serverFunctions` off in PR 2); preview cleanup (extend `idempotency.cleanup`). Checks run: `git diff --check`, secret pattern scan, spec hash unchanged; no local code checks (documents only). Not verified: see plan section 10. The corrections were not re-reviewed by the sub-agent.
+2026-11-29 `fix`: PR 84 Round 1 (head `6e15f54`) archived on agent-logs (`73f2f6b`, blob `acdfe536`). Preflight: build worktree clean at `6e15f54`, branch `docs/phase-3-plan`. Findings: [P1] pre-membership invitation boundary needs a spec gate; [P1] token and delivery lifecycle across retries and resend; [P1] audit redaction and search-term privacy independent of purge grants; [P2, before merge] CSV preview/commit agreement and grouped contacts; [P2, before merge] schema choices before PR 1, fixed purge key columns. Same sub-agent resumed; edits a scratchpad copy `phase3/fix/` and drafts PR self-check rows. Owner questions still unanswered.
 2026-11-28 PR 84 opened. Sub-agent draft read in full by Andy; spot-checked spec lines, DECISIONS entries, code lines and Better Auth 1.7.14 `crud-invites.mjs` lines (after `pnpm install` in the build worktree). Corrected: dropped the bank-work question (already merged, PR 83), CI time note, composite-key line numbers, node_modules notes; added UNI-16 and UNI-19. Not run: typecheck, lint, test, build (documents only).
 2026-11-28 owner answers (question dialog). Next work: "Write Phase 3 plan (Recommended)". Model: "Opus sub-agent (Recommended)". Record both in DECISIONS in the plan PR. Sub-agent launched; draft goes to this session's scratchpad `phase3/2026-11-28-phase-3-customers-team.md`.
 2026-11-28 `build`: startup checks passed (spec gate: Round 32 Approved with conditions on `bf633eb3`; reconcile gate matches; review archive in step; log gate clear; handoff copy matched). Phase 3 plan is the next step; it is the first PR of a milestone (builder s8) and deep tier, session model Sonnet 5.5. Asked Charlie before starting.
@@ -49,7 +51,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 2026-11-28 `merged 81`. Merge proven (host state MERGED, merge `826f70d` on origin/main, parents `b0dbc52` + `733aae4`, tree equals the reviewed head); receipt before the merge; log pushed to agent-logs (`2d193cf`); progress artifact republished (version 16). A stale `CLAUDE.md` inside the agent-logs worktree (spec v4.5 era) is old branch content, not current project rules.
 
 ## 5. Next step (file-level)
-0. NOW: waiting for Charlie's answers to plan section 7 (asked in the reply of 2026-11-28 22:30: "accept all" or numbers to change; recommended answering before Bob reviews). Record answers in DECISIONS and plan section 7 on the same branch, then Bob reviews PR 84. G1 to G3 need a spec revision PR before PR 1, 5, 6; G4 needs Charlie. After approval: `approved 84`, merge, `merged 84`.
+0. NOW: Bob `review 84` on head `5c3334c` (project deep tier suggested by Round 1). Charlie's plan section 7 answers still pending (asked 2026-11-28 22:30 for Q1-Q19; Q20, Q21 new and Q6, Q14, Q15 changed on 2026-11-29). After answers: record in DECISIONS and plan section 7. Before PR 1: spec PR (G1, G3, G6, rev 13 label, new tables), Q2, Q10, builder s8 ask.
 1. Done 2026-11-28: repo private; handoff copy refreshed.
 2. Done 2026-11-28: main checkout fast-forwarded to `83cea46`.
 3. Phase 3 plan (customers and team; require_2fa switch: Owner only, step-up; first PR of a milestone, builder s8 ask; deep tier).
@@ -70,7 +72,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 - Raise with Bob: Next dev mode logs arguments of the 2FA actions, incl. setup keys of throwaway e2e accounts (dev only).
 
 ## 7. Open review findings (P0/P1) and verdict
-PR 84: not reviewed yet. PR 83 merged with Round 2 Approved.
+PR 84 Round 1 (2026-11-28, Revision required, head `6e15f54`): three P1 and two P2 before merge; fixed in `5c3334c`, awaiting Round 2. PR 83 merged with Round 2 Approved.
 PR 83 Round 2 (2026-11-28, Approved, head `8a65f4c`): Round 1 findings resolved, no new ones, no deferred conditions (the PR 81 Unicode condition is satisfied).
 PR 83 Round 1 (2026-11-28, Revision required, head `ad07b73`): [P1] TEN-08 self-check; [P2, before merge] notification settings projection; [P2, before merge] denial assertions. All three fixed and pushed in `8a65f4c`; CI run 46145946571 passed all eight jobs, PR body updated; waiting for Round 2.
 PR 82 Round 2 (2026-11-28, Approved with conditions, head `c51ee12`): R1 P1 and P2 resolved, no new findings; carried condition: the PR 81 Unicode audit mask, to the Bank settings Admin-view and QR revalidation implementation PR.
