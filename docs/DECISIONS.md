@@ -2,6 +2,17 @@
 
 <!-- Committed. Newest at the top. One entry per decision. A settled decision is reopened only by the owner. -->
 
+## 2026-11-29 — Phase 3 plan answers Q22 to Q25: duplicates refused everywhere; invite link exposure accepted with controls
+- **Decision:** (Q22 A) no two customers with the same name and no two contacts with the same email in one workspace, in the customer form, contact form, unarchive and CSV import, archived records included, enforced by the database. (Q23 A) on self-host, the operator is responsible for not logging `/invite/` addresses (or filtering them); the self-host instructions say so and give the Caddy filter. (Q24 A) Cloudflare, which ends the encrypted connection on SaaS, is accepted as seeing invite link addresses; its HTTP request log products stay off or exclude `/invite/`, rechecked when Cloudflare settings change. (Q25 A) Resend's 30-day copy of sent email, invite link included, is accepted; open and click tracking stay off, checked before invitations go live; the paid no-content-storage add-on is not bought.
+- **Owner answers (Charlie, 2026-11-29, chat, after the builder listed the four questions with a recommendation for each), verbatim:** "q22: A" / "q23: A" / "q24: A" / "q25: A". The builder's summary of Q22 said that a person who is a contact at two customers would need "no" for customer names and "yes" for contact emails; the answer was A for both.
+- **Why:** the builder's recommendations in plan §7 (forms and import never disagree and the database can guarantee it; a self-host operator already controls the database and secrets; the link expires after 30 minutes or one use).
+- **Not decided here:** Q1 to Q21 and the gates in plan §0. These answers do not settle the G6 spec revision or switch invitations on for any deployment path: plan §0.4 evidence is still required.
+- **Alternatives rejected:** Q22 B (forms allow duplicates with a notice); Q23 B (no self-host invitations until a stronger design); Q24 B (move the token out of the first request); Q25 B (also buy the storage add-on).
+- **Scope / affects:** `docs/superpowers/plans/2026-11-28-phase-3-customers-team.md` (§0.4, §0.5, PRs 1 to 4b, 6b, 6c).
+- **Versions:** none.
+- **Exception to a rule?** none recorded. Whether the accepted exposure in Q23 to Q25 needs a UNI-09 exception is for the G6 spec review.
+- **Decided by:** owner (Charlie, 2026-11-29)
+
 ## 2026-11-28 — Phase 3 plan started (customers and team)
 - **Decision:** write the Phase 3 implementation plan next, drafted by an Opus 5.5 sub-agent and checked, committed and opened as a documents PR by the builder session (Sonnet 5.5). No app code.
 - **Owner answers (Charlie, 2026-11-28, question dialog, before the plan was started):** (1) asked what to do now, as the Phase 3 plan starts a new phase (customers, contacts, CSV import, invitations and the two-factor switch): "Write Phase 3 plan (Recommended)". (2) asked how to use Opus 5.5 from a Sonnet 5.5 session, with the cost named: "Opus sub-agent (Recommended)".
