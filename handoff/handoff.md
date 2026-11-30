@@ -1,4 +1,4 @@
-# Handoff — 2026-11-30 · PR 84 approved with conditions, archived, ready for owner merge
+# Handoff — 2026-11-30 · PR 84 merged and logged; next: Phase 3 spec revision
 
 > In-flight state only. Never committed. Updated after every decision, owner answer, verification,
 > commit and PR change (roles/builder.md §11), not only at session end. Redact per START.md.
@@ -7,21 +7,21 @@
 
 ## 0. Active target
 - Active spec path: `docs/superpowers/specs/2026-09-27-core-sales-design.md`. On main: v4.7 rev 13, hash `bf633eb3850c101134e682d4cea21dcc19cd93af`, approved by Charlie 2026-11-28 (Status text still says draft). Spec and reconcile gates pass.
-- Active plan (draft, PR 84): `docs/superpowers/plans/2026-11-28-phase-3-customers-team.md`. Build worktree `.agent/worktrees/build-docs-phase-3-plan`. Log worktree: `.agent/worktrees/agent-logs`.
+- Active plan: `docs/superpowers/plans/2026-11-28-phase-3-customers-team.md`, merged 2026-11-30 (PR 84, on `origin/main`; the main checkout is behind). No Phase 3 code yet. Log worktree: `.agent/worktrees/agent-logs`.
 
 ## 1. Current PR / branch
-- PR 84 https://github.com/mortarhaus/CRM/pull/84, branch `docs/phase-3-plan`, base `83cea46`, head `1853f9c91ae6e08bf1f24bd6ec33c17a6a9c3702` (commits `5fd4f78`, `6e15f54`, `5c3334c` R1 fix, `a22cace` R2 fix, `ed7a7e7`, `3b2b920`, `ae3bc7a` owner answers, `1f5894a` R3 fix, `1853f9c` Q28-Q30). Four Markdown files. CI run 46354368573 passed 2026-11-30 on `1853f9c` (image and E2E skipped, documents only); PR body updated and verified. Repo PUBLIC (private in `merged 84`). Bob Round 4 Approved with conditions on this head; receipt written (`4dcecfd`).
-- Repo `mortarhaus/CRM` made PUBLIC 2026-11-28 for PR 84; make private in `merged 84`.
-- Last merged: PR 83 2026-11-28T13:25:33Z, merge `83cea4691808c047151974f688a9f5719d3086a6`, no gate breach, log on agent-logs (`e9914b3`). Log gate clear.
+- No open PR, no build worktree.
+- Repo `mortarhaus/CRM` is PRIVATE (set 2026-11-30 in `merged 84`).
+- Last merged: PR 84 2026-11-30T13:59:28Z, merge `d23d7ca2fd8178559152de4d41c6b19fe7c2652d`, final head `1853f9c`, no gate breach, log on agent-logs (`4317b0e`). Log gate clear.
 - GitHub order: push first, then make public.
 
 ## 2. Milestones
 - Done: Phase 0; Phase 1; Phase 2 (closed 2026-11-26 by PR 79; DECISIONS "2026-11-26 — Phase 2 close" holds evidence and carried items).
-- Done: E2E job split (PR 80). Spec PR 81 (rev 13) and setup reconcile PR 82 merged 2026-11-28. Bank settings follow-up merged 2026-11-28 (PR 83). Next: the Phase 3 plan (customers and team).
-- Progress artifact (https://claude.ai/artifact/6de91JGVRQedUZ9YB3z3UQ): updated after PR 83 (version 18, logo decision removed); source in this session's scratchpad `crm-progress.html` (scratchpad can be cleared: rebuild by reading the artifact with path index.html). Republish after every merged PR.
+- Done: E2E job split (PR 80). Spec PR 81 (rev 13) and setup reconcile PR 82 merged 2026-11-28. Bank settings follow-up merged 2026-11-28 (PR 83). Phase 3 plan merged 2026-11-30 (PR 84). Next: Phase 3 spec revision, then plan PR 1.
+- Progress artifact (https://claude.ai/artifact/6de91JGVRQedUZ9YB3z3UQ): updated after PR 84 (version 19); source in this session's scratchpad `crm-progress.html` (scratchpad can be cleared: rebuild by reading the artifact with path index.html). Republish after every merged PR.
 
 ## 3. Git state
-Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-11-28 at `build`), untracked (not mine):
+Main checkout: `main` at `83cea46`, behind `origin/main` (`d23d7ca`; fast-forward at the next `build`), untracked (not mine):
 | Path | Status | Content hash |
 |---|---|---|
 | `.playwright-mcp/` | untracked, not mine | directory |
@@ -29,6 +29,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 | `docker/sync-import.sh` | untracked, not mine | `9f2c1205bbf77be1c82eded28974f9f3f1d648b8` |
 
 ## 4. Just finished
+2026-11-30 `merged 84`: merge proven (host MERGED, `d23d7ca` on origin/main, parents `83cea46` + `1853f9c`, tree equals reviewed head); receipt 5 min 9 s before the merge; log `log/2026-11-30_PR84_phase-3-plan.md` pushed (`4317b0e`). Cleanup: removed worktree `build-docs-phase-3-plan` and local branch `docs/phase-3-plan` (tip equalled the PR head; clean; only ignored node_modules); remote branch kept. Repo set private; progress artifact version 19.
 2026-11-30 `approved 84`: Bob Round 4 "Approved with conditions" on `1853f9c` (one P2, deferred to Phase 3 PRs 6d and 6e). Review file blob `e3cba530` archived at log commit `47e565b`; receipt `reviews/PR-84.receipt` at `4dcecfd`, 2026-11-30T13:54:19Z. PR open and unchanged.
 2026-11-30 owner answers, chat, verbatim: "q28 yes / q29 B / q30 yes" (asked: Q28 same customer name ignoring capitals and extra spaces, rec yes; Q29 bad contact row leaves out only that contact (A) or the customer and all its contacts (B), rec B; Q30 allow a customer with no contact, rec yes). Not shown to owner: every row of an email repeated in one file is an error (becomes Q31, before PR 4a). Q29 = B changes the reading of spec line 1157 (spec revision).
 2026-11-30: Round 3 fix pushed `1f5894a` (Opus sub-agent drafted, builder reviewed the diff, added notes under Q9/Q24/Q25/Q29/Q30, wrote DECISIONS entry with the shown question lists + 3 correction notes, PROJECT.md s9 limit wording). Checks: `git diff --check`, pattern scan, spec hash unchanged; no local code checks.
@@ -62,13 +63,12 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 2026-11-28 `merged 81`. Merge proven (host state MERGED, merge `826f70d` on origin/main, parents `b0dbc52` + `733aae4`, tree equals the reviewed head); receipt before the merge; log pushed to agent-logs (`2d193cf`); progress artifact republished (version 16). A stale `CLAUDE.md` inside the agent-logs worktree (spec v4.5 era) is old branch content, not current project rules.
 
 ## 5. Next step (file-level)
-0. NOW: owner merges PR 84 at `1853f9c` (push nothing more to it), then `merged 84` (log; record the Round 4 deferred P2; cleanup; repo private; progress artifact). Deferred P2 (Round 4): the 20-invite workspace cap must also apply, atomically, to a resend that reactivates an expired invite: PR 6d (concurrent creates at 19) and PR 6e (expired resend at 20 refused with no change; live resend at 20 allowed; create racing expired resend for one slot). Not yet in the plan: add it in a later reviewed PR. Ask owner Q31 (before PR 4a; record in a later PR). After: invitation email wording, spec PR (G1, G3 matrix, G6, CSV at line 864, unit of CSV rejection at line 1157, rev 13 label, new tables), AUTH-01 ruling, builder s8 ask before the first code PR.
-1. Done 2026-11-28: repo private; handoff copy refreshed.
-2. Done 2026-11-28: main checkout fast-forwarded to `83cea46`.
-3. Phase 3 plan (customers and team; require_2fa switch: Owner only, step-up; first PR of a milestone, builder s8 ask; deep tier).
-4. Small follow-up PR: Owner saves bank details then uploads a QR without reloading, refused as stale (existing behaviour).
-5. Next docs change or setup: CLAUDE.md "Still to build" line is stale. Next spec PR: rev 13 Status label and "needs no audit code change" (spec line 100).
-6. With the next CI change: PR 80 R1 P3 (Compose logs on smoke failure); skipped E2E matrix job shows raw name.
+0. NOW: owner types `build` for the Phase 3 spec revision (documents only, deep tier, Opus sub-agent): G1 columns and purge placeholders; G3 permission matrix incl. spec line 808 and resend/cancel; G6 incl. invite page headers; CSV named at line 864; customer as the unit of CSV rejection at line 1157; tables `import_preview` and `email_delivery`; rev 13 Status label; line 100. Branch from `origin/main`. Then `review spec` / PR review, owner approval, `setup` reconcile.
+1. Before Phase 3 PR 1: spec revision approved; AUTH-01 ruling (G6) before admission work; builder s8 ask before the first code PR.
+2. Plan change in a later reviewed PR (can ride with the spec PR): Round 4 deferred P2 (20-invite workspace cap also applies, atomically, to a resend that reactivates an expired invite; PR 6d concurrent creates at 19; PR 6e expired resend at 20 refused with no change, live resend at 20 allowed, create racing expired resend for one slot); Q31 answer when given (before PR 4a). Invitation email wording approval before 6c-1 merges.
+3. Small follow-up PR: Owner saves bank details then uploads a QR without reloading, refused as stale (existing behaviour).
+4. Next docs change or setup: CLAUDE.md calls the Phase 3 plan a draft in review.
+5. With the next CI change: PR 80 R1 P3 (Compose logs on smoke failure); skipped E2E matrix job shows raw name.
 
 ## 6. Open ASK items, blockers, and owner answers
 - ANSWERED (2026-11-30): Q26 yes, Q27 A; Q11 CSV details yes; resend/cancel matrix yes; Q28 yes, Q29 B, Q30 yes. ASK (open): Q31.
@@ -85,7 +85,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 - Raise with Bob: Next dev mode logs arguments of the 2FA actions, incl. setup keys of throwaway e2e accounts (dev only).
 
 ## 7. Open review findings (P0/P1) and verdict
-PR 84 Round 4 (2026-11-30, Approved with conditions, head `1853f9c`, review blob `e3cba530`): Round 3 findings resolved; one P2 deferred to Phase 3 PR 6d and 6e (workspace invitation cap on resend, atomic with create; see section 5). Ready for owner merge.
+PR 84 Round 4 (2026-11-30, Approved with conditions, head `1853f9c`, review blob `e3cba530`): Round 3 findings resolved; one P2 deferred to Phase 3 PR 6d and 6e (workspace invitation cap on resend, atomic with create; see section 5). Merged 2026-11-30; the deferred P2 stays open.
 PR 84 Round 3 (2026-11-30, Revision required, head `ae3bc7a`): [P1] Q6/Q11 approvals recorded more broadly than asked; [P1] no actor/target-role rule for invitation resend and cancel; [P2, before merge] CSV row cap must count parsed records. Required before merge also: PR self-check cites the final head. All three fixed and pushed in `1f5894a`; waiting for Round 4.
 PR 84 Round 2 (2026-11-29, Revision required, head `5c3334c`, review blob `be1812ce`): two P1 and two P2 before merge (queue contract and PR order; first-request token logging; expiry at the claim; CSV against ordinary writes). All four fixed and pushed in `a22cace`; waiting for Round 3. Round 1 (head `6e15f54`) findings addressed in `5c3334c`. PR 83 merged with Round 2 Approved.
 PR 83 Round 2 (2026-11-28, Approved, head `8a65f4c`): Round 1 findings resolved, no new ones, no deferred conditions (the PR 81 Unicode condition is satisfied).
@@ -100,7 +100,7 @@ Spec Round 30 (2026-11-27, Revision required, on rev 11): [P1] cache policy, [P2
 None blocking elsewhere. PR 80 Approved (R2), one optional P3 open: an auth smoke failure after the stack starts shows no Compose logs (ci.yml image job). PR 79 Approved (R2). Builder suggestion, not decided: weigh the QR route's cache at the Phase 4 FILE-03 review. Residuals: catalog form action state may carry to another service across Edit links (source reading only); two unexplained CATALOG_FAILED results in flaky local runs; new catalog browser tests desktop Chromium only; PR 77 no stale-workspace no-JS e2e, no test races two first template saves, cold-dev-server accessibility.spec failures unverified. Older optional P3s: PR 73 non-ASCII upper-casing in shortCode; PR 74 DB currency list vs code table test, edit link for a missing service, long name at 320 px e2e; PR 72 clock option, preview timing, time zone pause.
 
 ## 8. Decisions made this session, not yet in the decisions log
-None (all in PR 83's DECISIONS entries).
+None (PR 84's entries are in docs/DECISIONS.md on `origin/main`).
 
 ## 9. Files touched but not committed
 None.
