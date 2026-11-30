@@ -2,6 +2,25 @@
 
 <!-- Committed. Newest at the top. One entry per decision. A settled decision is reopened only by the owner. -->
 
+## 2026-11-30 — Phase 3 plan answers Q28 to Q30: same customer name, unit of CSV rejection, customer-only rows
+- **Owner answers:** Charlie, 2026-11-30, chat, verbatim: "q28 yes" / "q29 B" / "q30 yes".
+- **Decision:** (Q28 = A) customer names that differ only in capitals or extra spaces are the same customer; different punctuation counts as different; email capitals are ignored. (Q29 = B) when a contact row in a CSV file is bad, that customer and all its contacts are left out. (Q30 = A) a CSV row may add a customer with no contact.
+- **Why:** slightly different typing then does not create two customers; the file can be fixed and the left-out customer imported again.
+- **Not decided:** which rows are errors when one email appears on more than one row of a file (not in the shown question; plan Q31, before PR 4a).
+- **Spec effect:** spec line 1157 says invalid rows are rejected and valid ones committed. Under Q29 = B a good contact row is left out with a bad row of the same customer, so the planned Phase 3 spec revision is to say the customer is the unit. That revision still needs the owner's approval.
+- **Alternatives rejected:** exact-text name matching (Q28 B); leaving out only the bad contact (Q29 A); a row with no contact being an error (Q30 B).
+- **Scope / affects:** `docs/superpowers/plans/2026-11-28-phase-3-customers-team.md`.
+- **Versions:** none.
+- **Exception to a rule?** none.
+- **Decided by:** owner (Charlie, 2026-11-30). Builder: the wording and the spec note.
+- **As shown (builder, 2026-11-30):**
+
+| # | Question | My recommendation |
+|---|---|---|
+| Q28 (before any code) | Are "Acme Sdn Bhd" and "acme  sdn bhd" the same customer? Different punctuation would still count as different, and email capitals are ignored either way. | **Yes**, ignore capitals and extra spaces |
+| Q29 (before CSV import) | When one contact row in a file is bad, what's left out? **A:** only that contact. **B:** that customer and all its contacts. | **B**, so you can fix the file and import that customer again. Under A, you'd add the missing contact by hand. |
+| Q30 (before CSV import) | May a row add a customer with no contact? | **Yes**, as the customer form will |
+
 ## 2026-11-30 — Phase 3 plan: what each owner answer covers; three CSV rules; who may resend or cancel an invitation
 - **Owner answers:** Charlie, 2026-11-30, chat, verbatim: "1 yes 2 yes fix". The two questions, as asked:
   - "1. Do you approve these CSV import rules? (recommended: yes) When one customer has several rows (one per contact), later rows may leave the customer details blank. The file may set TIN, BRN, SST number and \"PO required\". Imported customers get your workspace's default agreement setting."
