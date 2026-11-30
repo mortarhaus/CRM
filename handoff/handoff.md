@@ -1,4 +1,4 @@
-# Handoff — 2026-11-30 · PR 84 at `ae3bc7a` (Q1-Q27 answered), ready for `review 84`
+# Handoff — 2026-11-30 · PR 84 Round 3: Revision required on `ae3bc7a`; waiting for `fix`
 
 > In-flight state only. Never committed. Updated after every decision, owner answer, verification,
 > commit and PR change (roles/builder.md §11), not only at session end. Redact per START.md.
@@ -58,7 +58,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 2026-11-28 `merged 81`. Merge proven (host state MERGED, merge `826f70d` on origin/main, parents `b0dbc52` + `733aae4`, tree equals the reviewed head); receipt before the merge; log pushed to agent-logs (`2d193cf`); progress artifact republished (version 16). A stale `CLAUDE.md` inside the agent-logs worktree (spec v4.5 era) is old branch content, not current project rules.
 
 ## 5. Next step (file-level)
-0. NOW: Bob `review 84` on `ae3bc7a`. Later: invitation email wording (before 6c-1 merges), `approved 84`, `merged 84` (log, cleanup, repo private, progress artifact), spec PR (G1 columns and purge placeholders, G3 incl. line 808, G6 incl. invite headers, CSV at line 864, rev 13 label, new tables), AUTH-01 ruling, builder s8 ask before the first code PR.
+0. NOW: `fix` PR 84 Round 3 (review blob `b85f4b75`, not yet archived). Asked owner 2026-11-30: (a) Q11 CSV details, (b) who may resend/cancel invitations. Fix also: Q6 role restriction cites spec line 808; CSV size before parsing, row cap counted on records while parsing (plan, PROJECT.md s9 bullet, DECISIONS: new entry, don't rewrite old), quoted-newline boundary test; re-check PR body rows (already cite `ae3bc7a`; Bob read the older body). Later: invitation email wording, `approved 84`, `merged 84` (log, cleanup, repo private, progress artifact), spec PR (G1, G3 incl. line 808 and resend/cancel, G6, CSV at line 864, rev 13 label, new tables), AUTH-01 ruling, builder s8 ask before the first code PR.
 1. Done 2026-11-28: repo private; handoff copy refreshed.
 2. Done 2026-11-28: main checkout fast-forwarded to `83cea46`.
 3. Phase 3 plan (customers and team; require_2fa switch: Owner only, step-up; first PR of a milestone, builder s8 ask; deep tier).
@@ -67,7 +67,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 6. With the next CI change: PR 80 R1 P3 (Compose logs on smoke failure); skipped E2E matrix job shows raw name.
 
 ## 6. Open ASK items, blockers, and owner answers
-- ANSWERED (2026-11-30): Q26 yes (FILE-01 CSV exception), Q27 A. Open ask: none for PR 84; invitation email wording comes later.
+- ANSWERED (2026-11-30): Q26 yes (FILE-01 CSV exception), Q27 A. ASK (2026-11-30, unanswered): Q11 CSV details (blank repeat rows; TIN/BRN/SST/PO-required settable; default agreement setting), recommend yes; resend/cancel: Owner any, Admin Staff invitations only, Staff none, recommend yes.
 - ANSWERED 2026-11-28: logo preview accepted as a FILE-04 exception ("yes"); recorded in PROJECT.md section 9 and DECISIONS in PR 83 (`f78d05c`).
 - Found during the PR 83 build, not changed (not yet raised as work): (a) the stale-version bug (section 5 item 4). (b) root `.env` DB credentials do not match the dev compose stack (E2E used the committed dev-only URLs as process env). (c) container `tt-1d3-pg` is running, not started by this project's build; left alone.
 - ASK before the Phase 7 plan: confirm the client link 30-day default (spec Current gates (e)).
@@ -81,6 +81,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 - Raise with Bob: Next dev mode logs arguments of the 2FA actions, incl. setup keys of throwaway e2e accounts (dev only).
 
 ## 7. Open review findings (P0/P1) and verdict
+PR 84 Round 3 (2026-11-30, Revision required, head `ae3bc7a`): [P1] Q6/Q11 approvals recorded more broadly than asked; [P1] no actor/target-role rule for invitation resend and cancel; [P2, before merge] CSV row cap must count parsed records. Required before merge also: PR self-check cites the final head. All open.
 PR 84 Round 2 (2026-11-29, Revision required, head `5c3334c`, review blob `be1812ce`): two P1 and two P2 before merge (queue contract and PR order; first-request token logging; expiry at the claim; CSV against ordinary writes). All four fixed and pushed in `a22cace`; waiting for Round 3. Round 1 (head `6e15f54`) findings addressed in `5c3334c`. PR 83 merged with Round 2 Approved.
 PR 83 Round 2 (2026-11-28, Approved, head `8a65f4c`): Round 1 findings resolved, no new ones, no deferred conditions (the PR 81 Unicode condition is satisfied).
 PR 83 Round 1 (2026-11-28, Revision required, head `ad07b73`): [P1] TEN-08 self-check; [P2, before merge] notification settings projection; [P2, before merge] denial assertions. All three fixed and pushed in `8a65f4c`; CI run 46145946571 passed all eight jobs, PR body updated; waiting for Round 2.
