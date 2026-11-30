@@ -2,7 +2,78 @@
 
 <!-- Committed. Newest at the top. One entry per decision. A settled decision is reopened only by the owner. -->
 
+## 2026-11-30 — Phase 3 plan: what each owner answer covers; three CSV rules; who may resend or cancel an invitation
+- **Owner answers:** Charlie, 2026-11-30, chat, verbatim: "1 yes 2 yes fix". The two questions, as asked:
+  - "1. Do you approve these CSV import rules? (recommended: yes) When one customer has several rows (one per contact), later rows may leave the customer details blank. The file may set TIN, BRN, SST number and \"PO required\". Imported customers get your workspace's default agreement setting."
+  - "2. Who may resend or cancel a pending invitation? (recommended: yes to this) The Owner can do it for any invitation. An Admin can do it for Staff invitations only, whoever sent them. Staff can't do it at all."
+- **Decision:** (1) the three CSV rules. (2) Resend and cancel: the Owner any pending invitation; an Admin Staff invitations only, whoever sent them; Staff none. Spec line 808 lists invitations as Owner only, so the planned Phase 3 spec revision must record this and needs the owner's approval.
+- **What earlier answers cover:** only the text the owner was shown (below, and Q26 and Q27 in their own entry). "An Admin changes no roles" was not shown and is not an owner answer: it is spec line 808, unchanged. A clause the plan's tasks implement beyond the shown text rests on the spec or an earlier entry (plan §7 names which), or is a builder proposal.
+- **Still not decided:** Q28 (when two customer names are the same; before PR 1), Q29 (what a bad CSV row leaves out) and Q30 (a row with no contact; both before PR 4a). Builder proposals or readings without a question of their own: team list columns; listing Admins and Owners without 2FA before switching `require_2fa` on; showing delivery state on the pending list; a resend counting as a send; how CSV records are counted; the recheck on Cloudflare settings changes (Q24) and the tracking check before invitations go live (Q25).
+- **Why:** the first records read the answers more broadly than what was asked (PR 84 Round 3, P1).
+- **Alternatives rejected:** letting an Admin resend or cancel Admin or Owner invitations; treating the plan's longer §7 text as approved.
+- **Scope / affects:** `docs/superpowers/plans/2026-11-28-phase-3-customers-team.md`; `agents/PROJECT.md` §9.
+- **Versions:** none.
+- **Exception to a rule?** none new.
+- **Decided by:** owner (Charlie, 2026-11-30) for the two answers. Builder: the scope record and proposals.
+- **Q1 to Q21 as shown (builder, 2026-11-29; answered "all recommended" with the Q1 and Q18 notes):**
+
+**Needed before any code**
+
+| # | Question | My recommendation |
+|---|---|---|
+| Q1 | When data is erased later, which customer and contact details can be wiped? | All personal ones: names, address, tax and registration numbers, email, phone, role |
+| Q2 | Customer fields: what is required, and how strict? | Only the name required; "PO required" off by default; light checks on TIN/BRN/SST; name up to 200 characters, other fields 50, address as today |
+| Q10 | How do contacts work? | At most one primary, the first by default; role is free text up to 50 characters; removing archives instead of deleting, leaving no primary until you pick one |
+
+**Customers and search**
+
+| # | Question | My recommendation |
+|---|---|---|
+| Q3 | What does search look through? | Customer name, contact name and contact email. Search terms stay out of the web address, so searches can't be bookmarked |
+| Q4 | Can a customer with no issued documents be deleted? | No, archive only |
+| Q5 | Record a "customer created" event now, before anything uses it? | Yes, unless Bob objects to unused code |
+
+**CSV import**
+
+| # | Question | My recommendation |
+|---|---|---|
+| Q11 | What does the file look like? | One row per contact, fixed English headers, a template file. Rows with the same customer name form one customer; conflicting details are an error |
+| Q12 | How large can it be? | 1 MB and 2,000 rows |
+| Q13 | What happens with duplicates? | Report them as errors and merge nothing |
+| Q14 | Is the uploaded file kept? | No. Keep only the previewed rows, usable for 15 minutes and cleaned up within about a day |
+
+**Team and invitations**
+
+| # | Question | My recommendation |
+|---|---|---|
+| Q6 | Who manages the team? | Owner invites and changes any role. Admin invites and removes Staff only. Everyone sees the team list; only Owner and Admin see pending invitations |
+| Q7 | Use the login library's member features or our own? | Our own. Members may leave and an Owner may step down, but never the last Owner |
+| Q8 | What secret does an invite link carry? | Our own, storing only a scrambled copy |
+| Q9 | Track whether invitation emails were delivered? | Yes. The next phase needs this anyway |
+| Q15 | What limits apply? | 20 pending invitations per workspace; 10 sends per user per hour; opening and accepting links limited to 10 a minute per network address and 10 an hour per user |
+| Q16 | Keep the 30-minute expiry, with resend, and treat holding the link as the only email check at sign-up? | Yes to both. Someone given the link could create the invitee's account. You approve the email wording later |
+| Q20 | What does someone not signed in see on an invite link? | Only "sign in or create an account", with no workspace or inviter name |
+| Q21 | After accepting, which workspace is the person in? | The new one |
+
+**Other**
+
+| # | Question | My recommendation |
+|---|---|---|
+| Q17 | How does the "require two-factor sign-in" switch work? | On Security settings; only the Owner can turn it off, after confirming identity again; no grace period |
+| Q18 | The "late November" target can't be met. What is the new date? | None; this one is yours |
+| Q19 | Which currencies can a customer default to? | MYR and SGD, as in workspace settings, for now |
+
+- **Q22 to Q25 as shown (builder, 2026-11-29; answered all A):**
+
+| Question | My recommendation |
+|---|---|
+| **Q22** (needed before the first code PR): can two customers share a name, or two contacts an email, in one workspace? | **A: no**, in forms and imports alike, including archived records. If one person can be a contact at two of your customers, choose "no" for customer names and "yes" for contact emails. |
+| **Q23:** on self-hosted installs, who keeps invite links out of web server logs? | **A: the operator**, with instructions in the self-host guide. The alternative is no self-host invitations until there is a stronger design. |
+| **Q24:** Cloudflare can see invite link addresses on the hosted service. Accept that? | **A: accept it**, and keep its request logs off or exclude invite links. |
+| **Q25:** Resend keeps sent emails, including the link, for 30 days. Accept that? | **A: accept it** with click and open tracking off, since the link expires after 30 minutes. Turning storage off is a $50 a month add-on with eligibility rules. |
+
 ## 2026-11-30 — The CSV import upload is an accepted FILE-01 exception; first invite page wording (Q26, Q27)
+- **Correction (2026-11-30, review of PR 84 Round 3):** "size and row limits checked server-side before parsing" is wrong for the row limit: the 1 MB size is checked before parsing, the 2,000 data-record limit during parsing (plan Task 10; `PROJECT.md` §9).
 - **Owner answers:** the builder asked Charlie on 2026-11-30: Q26, "may CSV import skip the file-type check, which can't work on plain text? The app would check readable text, size and the exact headings, and wouldn't keep the file." (recommended: yes); Q27, the first page after clicking an invite link: A "Continue to see this invitation" with a button, signed-out visitors then seeing the Q20 sentence; B the Q20 sentence on the first page, for everyone (recommended: A). **Charlie's reply, verbatim: `q26: yes, q27: A"`**.
 - **Decision:** (Q26) the customer and contact CSV import upload is an accepted exception to FILE-01 ("Type checked by magic bytes against an allow-list (e.g. PDF, PNG, JPG). Never SVG or HTML."). Instead: valid UTF-8, size and row limits checked server-side before parsing, the exact template header row, and the file never stored (Q14 = A keeps the parsed preview rows). Every other upload keeps FILE-01. (Q27) the first invite page says "Continue to see this invitation" with a button; the Q20 sentence appears to signed-out visitors on the next page.
 - **Why:** a CSV file is plain text with no magic bytes; the header check refuses anything that is not the template's format. Signed-in people also see the first invite page.
@@ -15,6 +86,7 @@
 - **Decided by:** owner (Charlie, 2026-11-30). Builder: the wording and the planned tests.
 
 ## 2026-11-30 — Phase 3 plan answers Q1 to Q21: all as recommended; target date "ASAP"
+- **Correction (2026-11-30, review of PR 84 Round 3):** the answers cover the plain-language list the owner was shown, not every clause of plan §7 that this entry's "Decision" line points to. See the entry "Phase 3 plan: what each owner answer covers".
 - **Decision:** the plan's recommendation for every question Q1 to Q21 (plan §7 holds each text). In short: purge may redact the personal customer and contact columns, only for customers with no issued documents (Q1); loose customer field rules, name required (Q2); search over customer name, contact name and email (Q3); archive only, no delete (Q4); emit `customer.created`, dropped if Bob calls it dead code (Q5); Owner manages any role, Admin invites and removes Staff only, all see the roster, Owner and Admin see pending invitations (Q6); our own member actions, leave and Owner self-demotion allowed, never the last Owner (Q7); our own hashed invitation token (Q8 B); delivery ledger for invitations (Q9); one primary contact, removal archives (Q10); CSV format, 1 MB and 2,000 rows, duplicates are errors, preview rows kept instead of the file (Q11 to Q14); invitation limits 20 pending, 10 sends per user per hour, 10 per minute per IP and 10 per hour per user on links (Q15); 30-minute expiry with resend, link possession as the only email check at sign-up (Q16); `require_2fa` Owner only, step-up both ways, no grace period (Q17); no target date, "ASAP" (Q18); MYR and SGD (Q19); no details to signed-out visitors (Q20); switch to the new workspace on accept (Q21).
 - **Owner answers (Charlie, 2026-11-30, chat, after the builder listed Q1 to Q21 in plain wording with each recommendation), verbatim:** "all recommended, " / "Q1: but past invoice still need to be remain for tax purposes right?" / "Q18: just ASAP".
 - **Builder's reply on Q1:** yes under the spec: a customer with any issued invoice, credit note, receipt or signed agreement is never redacted (spec lines 887 and 913), and issued financial documents are retained for the statutory period (line 888, "~7 years; verify", still to be confirmed with the accountant).
@@ -28,6 +100,7 @@
 - **Decided by:** owner (Charlie, 2026-11-30)
 
 ## 2026-11-29 — Phase 3 plan answers Q22 to Q25: duplicates refused everywhere; invite link exposure accepted with controls
+- **Correction (2026-11-30, review of PR 84 Round 3):** the answers cover the four-line list the owner was shown. See the entry "Phase 3 plan: what each owner answer covers".
 - **Decision:** (Q22 A) no two customers with the same name and no two contacts with the same email in one workspace, in the customer form, contact form, unarchive and CSV import, archived records included, enforced by the database. (Q23 A) on self-host, the operator is responsible for not logging `/invite/` addresses (or filtering them); the self-host instructions say so and give the Caddy filter. (Q24 A) Cloudflare, which ends the encrypted connection on SaaS, is accepted as seeing invite link addresses; its HTTP request log products stay off or exclude `/invite/`, rechecked when Cloudflare settings change. (Q25 A) Resend's 30-day copy of sent email, invite link included, is accepted; open and click tracking stay off, checked before invitations go live; the paid no-content-storage add-on is not bought.
 - **Owner answers (Charlie, 2026-11-29, chat, after the builder listed the four questions with a recommendation for each), verbatim:** "q22: A" / "q23: A" / "q24: A" / "q25: A". The builder's summary of Q22 said that a person who is a contact at two customers would need "no" for customer names and "yes" for contact emails; the answer was A for both.
 - **Why:** the builder's recommendations in plan §7 (forms and import never disagree and the database can guarantee it; a self-host operator already controls the database and secrets; the link expires after 30 minutes or one use).
