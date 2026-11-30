@@ -1,4 +1,4 @@
-# Handoff — 2026-11-30 · PR 84 at `3b2b920` (Q1-Q25 answered and folded in), ready for `review 84`
+# Handoff — 2026-11-30 · PR 84 at `ae3bc7a` (Q1-Q27 answered), ready for `review 84`
 
 > In-flight state only. Never committed. Updated after every decision, owner answer, verification,
 > commit and PR change (roles/builder.md §11), not only at session end. Redact per START.md.
@@ -10,7 +10,7 @@
 - Active plan (draft, PR 84): `docs/superpowers/plans/2026-11-28-phase-3-customers-team.md`. Build worktree `.agent/worktrees/build-docs-phase-3-plan`. Log worktree: `.agent/worktrees/agent-logs`.
 
 ## 1. Current PR / branch
-- PR 84 https://github.com/mortarhaus/CRM/pull/84, branch `docs/phase-3-plan`, base `83cea46`, head `3b2b920cbcde18be6d9b71be885711a642d5cf10` (commits `5fd4f78`, `6e15f54`, `5c3334c` R1 fix, `a22cace` R2 fix, `ed7a7e7` Q22-Q25 record, `3b2b920` Q1-Q21 record). Documents only: plan (13 PR checkpoints, 24 tasks + 7a, 19a), DECISIONS entries, CLAUDE.md status line. CI run 46333333463 passed 2026-11-30 on `3b2b920` (image and E2E skipped); PR body updated and verified, UNI-07 and UNI-13 cite that run.
+- PR 84 https://github.com/mortarhaus/CRM/pull/84, branch `docs/phase-3-plan`, base `83cea46`, head `ae3bc7a32f689cb6314a38e6187d8d858705544d` (commits `5fd4f78`, `6e15f54`, `5c3334c` R1 fix, `a22cace` R2 fix, `ed7a7e7` Q22-Q25, `3b2b920` Q1-Q21, `ae3bc7a` Q26-Q27). Four Markdown files: plan (13 PR checkpoints, 24 tasks + 7a, 19a), DECISIONS entries, CLAUDE.md status line, PROJECT.md s9 FILE-01 bullet. CI run 46337184790 passed 2026-11-30 on `ae3bc7a` (image and E2E skipped, documents only); PR body updated and verified, UNI-07 and UNI-13 cite that run. Repo PUBLIC (private in `merged 84`).
 - Repo `mortarhaus/CRM` made PUBLIC 2026-11-28 for PR 84; make private in `merged 84`.
 - Last merged: PR 83 2026-11-28T13:25:33Z, merge `83cea4691808c047151974f688a9f5719d3086a6`, no gate breach, log on agent-logs (`e9914b3`). Log gate clear.
 - GitHub order: push first, then make public.
@@ -29,6 +29,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 | `docker/sync-import.sh` | untracked, not mine | `9f2c1205bbf77be1c82eded28974f9f3f1d648b8` |
 
 ## 4. Just finished
+2026-11-30 owner answer, chat, verbatim: `q26: yes, q27: A"`. Recorded and pushed (`ae3bc7a`): FILE-01 CSV exception in PROJECT.md s9 and DECISIONS (tests planned, none built; spec revision to name CSV at line 864, builder proposal), plan updated (Task 10 invalid-UTF-8 test, preview stores no file test). Checks: `git diff --check`, pattern scan, spec hash unchanged; no local code checks. First CI watch failed only because it looked before the run existed.
 2026-11-30: Q1-Q21 folded in and pushed (`3b2b920`). Opus sub-agent edited; builder then changed: 6c split (6c-1 queue, handler, key, template; 6c-2 ledger as Task 19a, because the handler cannot send without the template), DECISIONS citations by heading (the `ed7a7e7` entry had shifted the cited line numbers), Q20 sentence on the signed-out pages, new Q27. DECISIONS entry 2026-11-30 added. Not re-reviewed by the sub-agent. Checks: `git diff --check`, pattern scan, spec hash unchanged, question numbering 1-27; no local code checks.
 2026-11-30 owner answers, chat, verbatim: "all recommended, " / "Q1: but past invoice still need to be remain for tax purposes right?" / "Q18: just ASAP" (asked: Q1-Q21 in plain wording with the plan's recommendations). Reading: all plan recommendations (Q8 = B); Q1 = A, builder answers yes from spec lines 887-888 and 913 (customers with issued documents are never redacted; issued financial documents retained ~7 years, marked verify, accountant item); Q18 no date, ASAP. NOT approved: the FILE-01 exception in Q14's recommendation (left out of the builder's list), ask the owner. Also left out of the list, told to the owner: Q6 Admin changes no roles; Q11 later rows repeat or leave customer fields blank, TIN/BRN/SST/PO settable, agreement pattern from workspace default. Review file unchanged (`be1812ce`) and PR head `ed7a7e7` at 09:04. Sub-agent edits scratchpad `phase3/answers2/`; then check, DECISIONS entry, commit, push, PR body, CI.
 2026-11-29: owner asked "what are those questions?"; builder listed Q1-Q21 in plain wording with the plan's recommendations and offered "all recommended" plus exceptions and a Q18 date, or only Q1, Q2, Q10. No answer yet. CI run 46266571363 passed on `ed7a7e7`; PR body updated.
@@ -57,7 +58,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 2026-11-28 `merged 81`. Merge proven (host state MERGED, merge `826f70d` on origin/main, parents `b0dbc52` + `733aae4`, tree equals the reviewed head); receipt before the merge; log pushed to agent-logs (`2d193cf`); progress artifact republished (version 16). A stale `CLAUDE.md` inside the agent-logs worktree (spec v4.5 era) is old branch content, not current project rules.
 
 ## 5. Next step (file-level)
-0. NOW: Bob `review 84` on `3b2b920`. Open with Charlie: Q26 FILE-01 exception (before PR 4b), Q27 first invite page wording (before PR 6b), invitation email wording (before 6c-1 merges). Then `approved 84`, `merged 84` (log, cleanup, repo private, progress artifact), spec PR (G1 columns and purge placeholders, G3 incl. line 808, G6 incl. invite headers, rev 13 label, new tables), AUTH-01 ruling, builder s8 ask before the first code PR.
+0. NOW: Bob `review 84` on `ae3bc7a`. Later: invitation email wording (before 6c-1 merges), `approved 84`, `merged 84` (log, cleanup, repo private, progress artifact), spec PR (G1 columns and purge placeholders, G3 incl. line 808, G6 incl. invite headers, CSV at line 864, rev 13 label, new tables), AUTH-01 ruling, builder s8 ask before the first code PR.
 1. Done 2026-11-28: repo private; handoff copy refreshed.
 2. Done 2026-11-28: main checkout fast-forwarded to `83cea46`.
 3. Phase 3 plan (customers and team; require_2fa switch: Owner only, step-up; first PR of a milestone, builder s8 ask; deep tier).
@@ -66,7 +67,7 @@ Main checkout: `main` at `83cea46`, equal to `origin/main` (fast-forwarded 2026-
 6. With the next CI change: PR 80 R1 P3 (Compose logs on smoke failure); skipped E2E matrix job shows raw name.
 
 ## 6. Open ASK items, blockers, and owner answers
-- ASK (2026-11-30, asked, unanswered): Q26, record the FILE-01 exception for CSV import (checks instead: UTF-8, size, template header; file not stored)? Before PR 4b. Q27, first invite page wording: A "Continue to see this invitation" + button (recommended) or B the Q20 sentence. Before PR 6b.
+- ANSWERED (2026-11-30): Q26 yes (FILE-01 CSV exception), Q27 A. Open ask: none for PR 84; invitation email wording comes later.
 - ANSWERED 2026-11-28: logo preview accepted as a FILE-04 exception ("yes"); recorded in PROJECT.md section 9 and DECISIONS in PR 83 (`f78d05c`).
 - Found during the PR 83 build, not changed (not yet raised as work): (a) the stale-version bug (section 5 item 4). (b) root `.env` DB credentials do not match the dev compose stack (E2E used the committed dev-only URLs as process env). (c) container `tt-1d3-pg` is running, not started by this project's build; left alone.
 - ASK before the Phase 7 plan: confirm the client link 30-day default (spec Current gates (e)).
