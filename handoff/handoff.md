@@ -10,7 +10,7 @@
 - Active plan: `docs/superpowers/plans/2026-11-28-phase-3-customers-team.md`, merged 2026-11-30 (PR 84, on `origin/main`; the main checkout is behind). No Phase 3 code yet. Log worktree: `.agent/worktrees/agent-logs`.
 
 ## 1. Current PR / branch
-- No PR open yet. Stream docs: branch `docs/phase-3-spec-rev14`, worktree `.agent/worktrees/build-docs-phase-3-spec-rev14`, base `d23d7ca`. Stream code: branch `feat/p3-require-2fa`, worktree `.agent/worktrees/build-feat-p3-require-2fa`, base `d23d7ca`.
+- Docs stream: **PR #85 open** https://github.com/mortarhaus/CRM/pull/85, branch `docs/phase-3-spec-rev14`, head `150e66e`, worktree `.agent/worktrees/build-docs-phase-3-spec-rev14` (clean), base `d23d7ca`. Spec draft blob `07e0fcdab5a920b4580a310f6a28e420960b5475`. Repo PUBLIC since PR open. Code stream (PR 7a): no PR yet, branch `feat/p3-require-2fa`, worktree `.agent/worktrees/build-feat-p3-require-2fa`, base `d23d7ca`.
 - Repo `mortarhaus/CRM` is PRIVATE (set 2026-11-30 in `merged 84`).
 - Last merged: PR 84 2026-11-30T13:59:28Z, merge `d23d7ca2fd8178559152de4d41c6b19fe7c2652d`, final head `1853f9c`, no gate breach, log on agent-logs (`4317b0e`). Log gate clear.
 - GitHub order: push first, then make public.
@@ -29,6 +29,7 @@ Main checkout: `main` at `d23d7ca`, equal to `origin/main` (fast-forwarded 2026-
 | `docker/sync-import.sh` | untracked, not mine | `9f2c1205bbf77be1c82eded28974f9f3f1d648b8` |
 
 ## 4. Just finished
+2026-12-01: docs draft committed `e3ec5e3`; pre-check (fresh Opus helper): 0 P0, 2 P1, 5 P2, 9 P3, all fixed in `150e66e` (fix not re-pre-checked); DECISIONS quote of the parallel proposal replaced with the verbatim message; PR #85 opened.
 2026-12-01 `build`: startup checks passed (spec gate Round 32 on `bf633eb3`; reconcile matches; 79 review files in step; log gate clear for 82 merged PRs; handoff matched). Owner answers recorded (section 6). Two worktrees created. Containers `bomy_*` and `tt-1g-pg` are not this project's: left alone.
 2026-12-01 checked (read only) plan dependencies, kit rules, test setup and PR cycle times for parallel work; see section 6.
 2026-11-30 `merged 84`: merge proven (host MERGED, `d23d7ca` on origin/main, parents `83cea46` + `1853f9c`, tree equals reviewed head); receipt 5 min 9 s before the merge; log `log/2026-11-30_PR84_phase-3-plan.md` pushed (`4317b0e`). Cleanup: removed worktree `build-docs-phase-3-plan` and local branch `docs/phase-3-plan` (tip equalled the PR head; clean; only ignored node_modules); remote branch kept. Repo set private; progress artifact version 19.
@@ -65,7 +66,7 @@ Main checkout: `main` at `d23d7ca`, equal to `origin/main` (fast-forwarded 2026-
 2026-11-28 `merged 81`. Merge proven (host state MERGED, merge `826f70d` on origin/main, parents `b0dbc52` + `733aae4`, tree equals the reviewed head); receipt before the merge; log pushed to agent-logs (`2d193cf`); progress artifact republished (version 16). A stale `CLAUDE.md` inside the agent-logs worktree (spec v4.5 era) is old branch content, not current project rules.
 
 ## 5. Next step (file-level)
-0. NOW: docs stream drafted by an Opus sub-agent and committed `e3ec5e3` (not pushed; spec draft blob `f5316593`); pre-check done (2 P1, 5 P2, P3s); the drafting sub-agent is fixing them and correcting the DECISIONS quote of the parallel proposal to the verbatim message ('separate worktrees' was not shown to the owner). Until the PROJECT.md s12 rule wording is confirmed, builder.md s2 applies: any open P0/P1 blocks new work in both streams. Code stream: Opus sub-agent building Tasks 22-23 (running E2E; nothing committed). Next per stream: pre-check findings fixed, push, open PR, repo public, Bob (`review spec docs/superpowers/specs/2026-09-27-core-sales-design.md` plus `review <n>` for docs; `review <n>` for code). Code PR merges only after the docs PR. Draft open asks for the owner: roster columns (name, email, role); cap-of-20 reading; two-stream rule wording; open-findings-per-stream rule; AUTH-01 ruling (Bob first); Q16 email wording later.
+0. NOW: PR #85 CI running. Owner next: tell Bob `review spec docs/superpowers/specs/2026-09-27-core-sales-design.md` and `review 85`. Code stream: Opus sub-agent building Tasks 22-23 (not reported; nothing committed). After it reports: check, commit, pre-check helper, push, open PR (merges only after #85). Builder proposals awaiting owner (PR #85 body 'For Charlie'): roster columns; cap-of-20 reading; PROJECT.md s12 rules (worktrees and helper writes already practised); later Q16 wording and AUTH-01 ruling. Until s12 wording is confirmed, builder.md s2 applies: any open P0/P1 blocks new work in both streams.
 1. Before Phase 3 PR 1: spec revision approved; AUTH-01 ruling (G6) before admission work; builder s8 ask before the first code PR.
 2. Plan change in a later reviewed PR (can ride with the spec PR): Round 4 deferred P2 (20-invite workspace cap also applies, atomically, to a resend that reactivates an expired invite; PR 6d concurrent creates at 19; PR 6e expired resend at 20 refused with no change, live resend at 20 allowed, create racing expired resend for one slot); Q31 answer when given (before PR 4a). Invitation email wording approval before 6c-1 merges.
 3. Small follow-up PR: Owner saves bank details then uploads a QR without reloading, refused as stale (existing behaviour).
@@ -106,4 +107,4 @@ None blocking elsewhere. PR 80 Approved (R2), one optional P3 open: an auth smok
 2026-12-01 owner answers (section 6: two streams, 2FA switch now, pre-check, Q31 = A): being written into DECISIONS on the docs branch.
 
 ## 9. Files touched but not committed
-Docs worktree: clean at `e3ec5e3`. Code worktree: being edited by a sub-agent (fingerprint when it reports).
+Docs worktree: clean at `150e66e`. Code worktree: being edited by a sub-agent (fingerprint when it reports).
