@@ -70,7 +70,14 @@ function SwitchFields({ action, require2fa, steppedUp, workspaceId, unreachable 
           {result.data.require2fa ? REQUIRE_2FA_TURNED_ON : REQUIRE_2FA_TURNED_OFF}
         </p>
       )}
-      <Button ref={button} type="submit" disabled={pending} variant={require2fa ? "outline" : "default"} className="self-start">
+      <Button
+        ref={button}
+        type="submit"
+        disabled={pending}
+        aria-describedby={error ? ERROR_ID : undefined}
+        variant={require2fa ? "outline" : "default"}
+        className="self-start"
+      >
         {pending ? REQUIRE_2FA_SAVING : require2fa ? REQUIRE_2FA_TURN_OFF : REQUIRE_2FA_TURN_ON}
       </Button>
     </form>

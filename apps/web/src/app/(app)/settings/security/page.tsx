@@ -30,13 +30,13 @@ export const metadata: Metadata = { title: "Security · CRM" };
 async function loadRequire2fa() {
   try {
     const member = await requireWorkspaceMember("owner");
-    const [state, withoutTwoFactor] = await Promise.all([
-      withWorkspace(member.workspaceId, async (tx) => ({
-        require2fa: await requiresTwoFactor(tx),
-        steppedUp: await hasFreshStepUp(tx, { id: member.sessionId }),
-      })),
-      listAdminsWithoutTwoFactor(member.workspaceId),
-    ]);
+    const state = await withWorkspace(member.workspaceId, async (tx) => ({
+      require2fa: await requiresTwoFactor(tx),
+      steppedUp: await hasFreshStepUp(tx, { id: member.sessionId }),
+    }));
+    // The list is shown only to an enrolled Owner while the switch is off; otherwise it is not read at all.
+    const listed = member.twoFactorEnabled && !state.require2fa;
+    const withoutTwoFactor = listed ? await listAdminsWithoutTwoFactor(member.workspaceId) : [];
     return { ...state, withoutTwoFactor, workspaceId: member.workspaceId, twoFactorEnabled: member.twoFactorEnabled };
   } catch (error) {
     if (error instanceof ActionRefusedError) return null;
@@ -96,7 +96,12 @@ export default async function SecurityPage() {
                   {STEP_UP_CONFIRMED}
                 </p>
               ) : (
-                <StepUpPrompt key={`step-up:${switchState.workspaceId}`} action={confirmStepUp} workspaceId={switchState.workspaceId} />
+                <StepUpPrompt
+                  key={`step-up:${switchState.workspaceId}`}
+                  action={confirmStepUp}
+                  workspaceId={switchState.workspaceId}
+                  headingLevel={3}
+                />
               )}
               <Require2faForm
                 key={`require-2fa:${switchState.workspaceId}`}

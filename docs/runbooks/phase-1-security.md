@@ -119,6 +119,18 @@ could be used once more, by a user who must sign in again anyway. The IP counter
   posts the value it asks for (on or off), not a toggle: a stale or repeated post that asks for the stored value
   writes nothing. Each change is audited as `workspace.require_2fa_changed` (before and after: `require_2fa` and the
   settings version).
+- **An Owner who loses the authenticator while `require_2fa` is on.** What works today (checked in code):
+  - Sign-in with a recovery code works: the `/two-factor` page has a recovery-code form
+    (`/two-factor/verify-backup-code`, enabled). The account keeps 2FA on, so `require_2fa` does not refuse the Owner,
+    and every page and every action that needs no step-up still works.
+  - Step-up accepts an authenticator (TOTP) code only (`/two-factor/verify-totp`); a recovery code is not accepted. So
+    this Owner cannot change the `require_2fa` switch, the bank details or the payment QR.
+  - While 2FA is on, `/settings/security` shows only "Two-factor authentication is on." It offers no control to turn
+    2FA off, set up a new authenticator or make new recovery codes. Better Auth's `/two-factor/disable` and
+    `/two-factor/generate-backup-codes` are enabled endpoints, but no page calls them.
+  - Another Owner of the workspace who has a working authenticator can still use the switch.
+  **There is no supported recovery through the UI yet** for getting a new authenticator. This is an open question for
+  Charlie.
 - **Workspace binding** (DECISIONS 2026-11-25): every form and bound action posts the workspace its page was rendered
   for, and `action()` refuses `WORKSPACE_CHANGED` when that value is not the session's active workspace, or is missing
   or not text. Causes: a tab left open across a workspace switch in another tab; or a page rendered by an earlier

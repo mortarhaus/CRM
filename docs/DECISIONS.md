@@ -2,6 +2,16 @@
 
 <!-- Committed. Newest at the top. One entry per decision. A settled decision is reopened only by the owner. -->
 
+## 2026-12-01 — `require_2fa` switch built (Phase 3 PR 7a): builder choices; wording not yet approved
+- **Decision:** builder choices where the plan (Tasks 22 and 23) and Q17 are silent. (1) The form posts the value it asks for (on or off), not a toggle; a post asking for the stored value writes and audits nothing, so there is no version check. (2) Step-up is checked on every post. (3) An Owner without 2FA is refused `TWO_FACTOR_REQUIRED`, so the Owner who turns the switch on cannot be locked out by it. (4) The section is shown to Owners only; a refusal hides it and never redirects (`/settings/security` is where refused Admins are sent). (5) The list of Admins and Owners without 2FA shows name and email, and is read only while the switch is off. (6) Audit `workspace.require_2fa_changed`, before and after `require_2fa` and the settings version. (7) The shared step-up prompt takes an optional heading level (3 on this page).
+- **Not decided (owner):** the new on-screen wording (`apps/web/src/lib/auth/messages.ts`, `REQUIRE_2FA_*`) is builder copy; the list itself is still the builder proposal of 2026-11-30, now built; recovery for an Owner who loses the authenticator: sign-in with a recovery code works, but step-up needs an authenticator code and no page offers turning 2FA off or setting up a new authenticator, so today only another Owner can change the switch (runbook `phase-1-security.md`).
+- **Why:** smallest safe behaviour for stale, repeated and concurrent posts, and no redirect loop.
+- **Alternatives rejected:** a toggle (a stale post could flip it back); a version check as well (not needed with an asked-for value and a row lock); redirecting a refused visitor.
+- **Scope / affects:** `apps/web/src/app/(app)/settings/security/`, `components/step-up-prompt.tsx`, `db/system/workspaces.ts`, runbook; AUTH-02, AUTH-09, TEN-11, FE-06.
+- **Versions:** none.
+- **Exception to a rule?** no.
+- **Decided by:** builder. The start of this PR: owner (Charlie, 2026-12-01: "Start now (Recommended)", recorded with the question in the docs PR #85); it merges only after #85.
+
 ## 2026-11-30 — Phase 3 plan answers Q28 to Q30: same customer name, unit of CSV rejection, customer-only rows
 - **Owner answers:** Charlie, 2026-11-30, chat, verbatim: "q28 yes" / "q29 B" / "q30 yes".
 - **Decision:** (Q28 = A) customer names that differ only in capitals or extra spaces are the same customer; different punctuation counts as different; email capitals are ignored. (Q29 = B) when a contact row in a CSV file is bad, that customer and all its contacts are left out. (Q30 = A) a CSV row may add a customer with no contact.

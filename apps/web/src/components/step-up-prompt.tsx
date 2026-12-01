@@ -27,6 +27,8 @@ interface PromptProps {
   action: (previous: StepUpResult | null, form: FormData) => Promise<StepUpResult>;
   // The workspace the page was rendered for: step-up is recorded for that workspace only (RenderedWorkspace).
   workspaceId: string;
+  // The prompt's heading level in the page outline (FE-06): 3 when it sits inside a section headed by an h2.
+  headingLevel?: 2 | 3;
 }
 
 // Exported so a form refused for step-up can move focus here once the prompt is shown.
@@ -45,7 +47,7 @@ const MESSAGES: Partial<Record<Exclude<StepUpResult, { ok: true }>["status"], st
 // The step-up prompt (AUTH-09; spec "Authorization"): a fresh TOTP code unlocks the page's high-risk actions for the
 // step-up window. Done, the page is rendered again (it then shows that the session is confirmed); without JavaScript
 // the post renders the page again anyway. A refused code keeps focus in the field (A11Y-01).
-function PromptFields({ action, workspaceId, unreachable }: PromptProps & { unreachable: boolean }) {
+function PromptFields({ action, workspaceId, headingLevel = 2, unreachable }: PromptProps & { unreachable: boolean }) {
   const [result, formAction, pending] = useActionState<StepUpResult | null, FormData>(action, null);
   const router = useRouter();
 
@@ -57,12 +59,13 @@ function PromptFields({ action, workspaceId, unreachable }: PromptProps & { unre
 
   if (result?.ok === false && result.status === "UNAUTHENTICATED") redirect("/sign-in");
   const error = result?.ok === false ? (MESSAGES[result.status] ?? STEP_UP_FAILED) : unreachable ? STEP_UP_FAILED : null;
+  const Heading = headingLevel === 3 ? "h3" : "h2";
 
   return (
     <section aria-labelledby="step-up-heading" className="flex flex-col gap-4 rounded-lg border border-border bg-card p-4">
-      <h2 id="step-up-heading" className="text-lg font-semibold">
+      <Heading id="step-up-heading" className="text-lg font-semibold">
         {STEP_UP_HEADING}
-      </h2>
+      </Heading>
       <form action={formAction} className="flex flex-col gap-4">
         <RenderedWorkspace id={workspaceId} />
         <div className="flex max-w-xs flex-col gap-2">

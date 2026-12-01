@@ -11,6 +11,7 @@ import {
   REQUIRE_2FA_TURNED_OFF,
   REQUIRE_2FA_TURNED_ON,
   STEP_UP_CONFIRMED,
+  STEP_UP_HEADING,
   STEP_UP_NEEDED,
 } from "../src/lib/auth/messages";
 import { totpFromUri } from "../src/test/totp";
@@ -88,21 +89,24 @@ test("the Owner turns it on after step-up, an Admin without 2FA is sent to Secur
   await expect(section(page).getByRole("list", { name: REQUIRE_2FA_MISSING_HEADING }).getByRole("listitem")).toHaveText([
     `Ada Admin (${adminEmail})`,
   ]);
+  // FE-06: inside the switch's section (h2) the step-up prompt is an h3, not a second h2.
+  await expect(section(page).getByRole("heading", { level: 3, name: STEP_UP_HEADING })).toBeVisible();
+  await expect(section(page).getByRole("heading", { level: 2, name: STEP_UP_HEADING })).toHaveCount(0);
   await expectAccessible(page, "/settings/security, require_2fa off, step-up prompt");
 
   // Without step-up the switch is refused and focus moves to the code field.
   const turnOn = page.getByRole("button", { name: REQUIRE_2FA_TURN_ON });
   await turnOn.click();
   await expect(section(page).getByRole("alert")).toHaveText(STEP_UP_NEEDED);
+  await expect(turnOn).toHaveAccessibleDescription(STEP_UP_NEEDED);
   await expect(codeField(page)).toBeFocused();
   await expect(section(page)).toContainText(REQUIRE_2FA_IS_OFF);
   await expectAccessible(page, "/settings/security, require_2fa refused for step-up");
 
-  // Keyboard only from here: the code, then the switch.
+  // Keyboard only from here: the code, then Tab to the switch.
   await page.keyboard.type(await freshCode(page, totp, used));
   await page.keyboard.press("Enter");
   await expect(section(page).getByRole("status").first()).toHaveText(STEP_UP_CONFIRMED);
-  await page.locator("body").click({ position: { x: 1, y: 1 } });
   await tabTo(page, turnOn);
   await page.keyboard.press("Enter");
   await expect(section(page).locator("form").getByRole("status")).toHaveText(REQUIRE_2FA_TURNED_ON);
