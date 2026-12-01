@@ -29,6 +29,7 @@ Main checkout: `main` at `83cea46`, behind `origin/main` (`d23d7ca`; fast-forwar
 | `docker/sync-import.sh` | untracked, not mine | `9f2c1205bbf77be1c82eded28974f9f3f1d648b8` |
 
 ## 4. Just finished
+2026-12-01 checked (read only) plan dependencies, kit rules, test setup and PR cycle times for parallel work; see section 6.
 2026-11-30 `merged 84`: merge proven (host MERGED, `d23d7ca` on origin/main, parents `83cea46` + `1853f9c`, tree equals reviewed head); receipt 5 min 9 s before the merge; log `log/2026-11-30_PR84_phase-3-plan.md` pushed (`4317b0e`). Cleanup: removed worktree `build-docs-phase-3-plan` and local branch `docs/phase-3-plan` (tip equalled the PR head; clean; only ignored node_modules); remote branch kept. Repo set private; progress artifact version 19.
 2026-11-30 `approved 84`: Bob Round 4 "Approved with conditions" on `1853f9c` (one P2, deferred to Phase 3 PRs 6d and 6e). Review file blob `e3cba530` archived at log commit `47e565b`; receipt `reviews/PR-84.receipt` at `4dcecfd`, 2026-11-30T13:54:19Z. PR open and unchanged.
 2026-11-30 owner answers, chat, verbatim: "q28 yes / q29 B / q30 yes" (asked: Q28 same customer name ignoring capitals and extra spaces, rec yes; Q29 bad contact row leaves out only that contact (A) or the customer and all its contacts (B), rec B; Q30 allow a customer with no contact, rec yes). Not shown to owner: every row of an email repeated in one file is an error (becomes Q31, before PR 4a). Q29 = B changes the reading of spec line 1157 (spec revision).
@@ -71,6 +72,7 @@ Main checkout: `main` at `83cea46`, behind `origin/main` (`d23d7ca`; fast-forwar
 5. With the next CI change: PR 80 R1 P3 (Compose logs on smoke failure); skipped E2E matrix job shows raw name.
 
 ## 6. Open ASK items, blockers, and owner answers
+- ASK (2026-12-01, before `build`): owner asked if parallel work can shorten the build. Builder recommended two lanes, one builder session with two Opus sub-agents in separate worktrees. Order: spec revision incl. AUTH-01 ruling (require_2fa switch, Tasks 22-23, alongside); lane A 1, 2, 3, 4b with 4a and 5 alongside; lane B 6a, 6b, 6c-1, 6c-2, 6d (needs 5), 6e; then close. Needs a plan change (split PR 7, migration numbers assigned in merge order: PRs 1, 4b, 5, 6a, 6c-1, 6c-2) and a kit rule change (two active PRs in the handoff; open findings block per lane). Local E2E one at a time (port 3000, reuseExistingServer). Awaiting owner answer; nothing changed.
 - ANSWERED (2026-11-30): Q26 yes, Q27 A; Q11 CSV details yes; resend/cancel matrix yes; Q28 yes, Q29 B, Q30 yes. ASK (open): Q31.
 - ANSWERED 2026-11-28: logo preview accepted as a FILE-04 exception ("yes"); recorded in PROJECT.md section 9 and DECISIONS in PR 83 (`f78d05c`).
 - Found during the PR 83 build, not changed (not yet raised as work): (a) the stale-version bug (section 5 item 4). (b) root `.env` DB credentials do not match the dev compose stack (E2E used the committed dev-only URLs as process env). (c) container `tt-1d3-pg` is running, not started by this project's build; left alone.
