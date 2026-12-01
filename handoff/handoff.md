@@ -1,4 +1,4 @@
-# Handoff — 2026-12-01 · `build`: two streams started (spec revision 14 docs; require_2fa switch code)
+# Handoff — 2026-12-01 · `build`: PR #85 (spec rev 14 + two-stream plan) and PR #86 (require_2fa switch) open, awaiting Bob
 
 > In-flight state only. Never committed. Updated after every decision, owner answer, verification,
 > commit and PR change (roles/builder.md §11), not only at session end. Redact per START.md.
@@ -10,7 +10,7 @@
 - Active plan: `docs/superpowers/plans/2026-11-28-phase-3-customers-team.md`, merged 2026-11-30 (PR 84, on `origin/main`; the main checkout is behind). No Phase 3 code yet. Log worktree: `.agent/worktrees/agent-logs`.
 
 ## 1. Current PR / branch
-- Docs stream: **PR #85 open** https://github.com/mortarhaus/CRM/pull/85, branch `docs/phase-3-spec-rev14`, head `150e66e`, worktree `.agent/worktrees/build-docs-phase-3-spec-rev14` (clean), base `d23d7ca`. Spec draft blob `07e0fcdab5a920b4580a310f6a28e420960b5475`. Repo PUBLIC since PR open. Code stream (PR 7a): no PR yet, branch `feat/p3-require-2fa`, worktree `.agent/worktrees/build-feat-p3-require-2fa`, base `d23d7ca`.
+- Docs stream: **PR #85 open** https://github.com/mortarhaus/CRM/pull/85, branch `docs/phase-3-spec-rev14`, head `150e66e`, worktree `.agent/worktrees/build-docs-phase-3-spec-rev14` (clean), base `d23d7ca`. Spec draft blob `07e0fcdab5a920b4580a310f6a28e420960b5475`. Repo PUBLIC since PR open. Code stream: **PR #86 open** https://github.com/mortarhaus/CRM/pull/86, branch `feat/p3-require-2fa`, head `225b64a`, worktree `.agent/worktrees/build-feat-p3-require-2fa` (clean), base `d23d7ca`. **#86 merges only after #85**; then merge `main` into it (expected conflict at the top of docs/DECISIONS.md; no force push) and have Bob review that head.
 - Repo `mortarhaus/CRM` is PRIVATE (set 2026-11-30 in `merged 84`).
 - Last merged: PR 84 2026-11-30T13:59:28Z, merge `d23d7ca2fd8178559152de4d41c6b19fe7c2652d`, final head `1853f9c`, no gate breach, log on agent-logs (`4317b0e`). Log gate clear.
 - GitHub order: push first, then make public.
@@ -29,6 +29,7 @@ Main checkout: `main` at `d23d7ca`, equal to `origin/main` (fast-forwarded 2026-
 | `docker/sync-import.sh` | untracked, not mine | `9f2c1205bbf77be1c82eded28974f9f3f1d648b8` |
 
 ## 4. Just finished
+2026-12-01: switch built (Opus sub-agent) `40f004e`; pre-check 0 P0/P1, 1 P2, 3 P3; fixed `225b64a`; PR #86 opened. Builder ran typecheck/lint/test/build on `40f004e` (1558 passed, 1 skipped) and typecheck/lint on `225b64a`; the helper's runs are in the PR body (one unexplained test failure in `auth-audit.test.ts` on a first run, passed on rerun).
 2026-12-01: docs draft committed `e3ec5e3`; pre-check (fresh Opus helper): 0 P0, 2 P1, 5 P2, 9 P3, all fixed in `150e66e` (fix not re-pre-checked); DECISIONS quote of the parallel proposal replaced with the verbatim message; PR #85 opened.
 2026-12-01 `build`: startup checks passed (spec gate Round 32 on `bf633eb3`; reconcile matches; 79 review files in step; log gate clear for 82 merged PRs; handoff matched). Owner answers recorded (section 6). Two worktrees created. Containers `bomy_*` and `tt-1g-pg` are not this project's: left alone.
 2026-12-01 checked (read only) plan dependencies, kit rules, test setup and PR cycle times for parallel work; see section 6.
@@ -66,7 +67,7 @@ Main checkout: `main` at `d23d7ca`, equal to `origin/main` (fast-forwarded 2026-
 2026-11-28 `merged 81`. Merge proven (host state MERGED, merge `826f70d` on origin/main, parents `b0dbc52` + `733aae4`, tree equals the reviewed head); receipt before the merge; log pushed to agent-logs (`2d193cf`); progress artifact republished (version 16). A stale `CLAUDE.md` inside the agent-logs worktree (spec v4.5 era) is old branch content, not current project rules.
 
 ## 5. Next step (file-level)
-0. NOW: PR #85 CI passed (run 46571807577 on `150e66e`; image and E2E skipped, documents only); ready for Bob. Owner next: tell Bob `review spec docs/superpowers/specs/2026-09-27-core-sales-design.md` and `review 85`. Code stream: Opus sub-agent built Tasks 22-23, committed `40f004e` (not pushed). Its reported runs: typecheck, lint, test 1558 passed 1 skipped, build, full E2E 261 passed 18 skipped on a warmed dev server (a first full run was stopped: 8 accessibility tests failed during cold compile). Builder re-ran on `40f004e`: typecheck, lint, build pass; tests 1558 passed 1 skipped. Pre-check: 0 P0/P1, 1 P2 (heading level in the step-up prompt), 3 P3; the code sub-agent is fixing them now. New on-screen strings in apps/web/src/lib/auth/messages.ts need the owner's approval. After it reports: check, commit, pre-check helper, push, open PR (merges only after #85). Builder proposals awaiting owner (PR #85 body 'For Charlie'): roster columns; cap-of-20 reading; PROJECT.md s12 rules (worktrees and helper writes already practised); later Q16 wording and AUTH-01 ruling. Until s12 wording is confirmed, builder.md s2 applies: any open P0/P1 blocks new work in both streams.
+0. NOW: waiting. #85 CI passed on `150e66e`; #86 CI running on `225b64a`. Owner next: `review spec docs/superpowers/specs/2026-09-27-core-sales-design.md`, `review 85`, then after #85 merges `review 86` (on the updated head). Awaiting owner: #85 builder proposals (roster columns; cap-of-20 reading; PROJECT.md s12 rules, worktrees and helper writes already practised); #86 new on-screen wording (REQUIRE_2FA_*) and the lost-authenticator recovery question; later Q16 email wording and AUTH-01 ruling. Until s12 wording is confirmed, builder.md s2 applies: any open P0/P1 blocks new work in both streams. After #85 merges: `merged 85`, then `setup` (reconcile to spec rev 14) before further code `build`. Repo PUBLIC while PRs are open.
 1. Before Phase 3 PR 1: spec revision approved; AUTH-01 ruling (G6) before admission work; builder s8 ask before the first code PR.
 2. Plan change in a later reviewed PR (can ride with the spec PR): Round 4 deferred P2 (20-invite workspace cap also applies, atomically, to a resend that reactivates an expired invite; PR 6d concurrent creates at 19; PR 6e expired resend at 20 refused with no change, live resend at 20 allowed, create racing expired resend for one slot); Q31 answer when given (before PR 4a). Invitation email wording approval before 6c-1 merges.
 3. Small follow-up PR: Owner saves bank details then uploads a QR without reloading, refused as stale (existing behaviour).
@@ -107,4 +108,4 @@ None blocking elsewhere. PR 80 Approved (R2), one optional P3 open: an auth smok
 2026-12-01 owner answers (section 6: two streams, 2FA switch now, pre-check, Q31 = A): being written into DECISIONS on the docs branch.
 
 ## 9. Files touched but not committed
-Docs worktree: clean at `150e66e`. Code worktree: HEAD `40f004e`, being edited by the sub-agent.
+None: docs worktree clean at `150e66e`, code worktree clean at `225b64a`.
