@@ -1,8 +1,8 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Database } from "../client";
 import { getDb } from "../index";
-import { member, organization, workspaceSettings } from "../schema";
+import { member, organization, user, workspaceSettings } from "../schema";
 import { runInWorkspace, type Tx } from "../workspace";
 
 export const WORKSPACE_ROLES = ["owner", "admin", "staff"] as const;
@@ -65,6 +65,24 @@ export async function listOwnerIds(db: Database | Tx, workspaceId: string): Prom
     .where(and(eq(member.organizationId, workspaceId), eq(member.role, "owner")))
     .orderBy(member.userId);
   return rows.map((row) => row.userId);
+}
+
+// The Admins and Owners of a workspace whose account has no 2FA, by name: the Security page lists them before its
+// Owner switches require_2fa on, since each would then be sent to enrol (plan Task 22). Display only.
+export async function listAdminsWithoutTwoFactor(workspaceId: string): Promise<{ name: string; email: string }[]> {
+  if (!z.uuid().safeParse(workspaceId).success) return [];
+  return getDb()
+    .db.select({ name: user.name, email: user.email })
+    .from(member)
+    .innerJoin(user, eq(user.id, member.userId))
+    .where(
+      and(
+        eq(member.organizationId, workspaceId),
+        inArray(member.role, ["owner", "admin"]),
+        sql`${user.twoFactorEnabled} is not true`,
+      ),
+    )
+    .orderBy(user.name, user.email);
 }
 
 // The workspace's name (organization.name), for the owner email on a bank-details change (plan Task 16). An id that

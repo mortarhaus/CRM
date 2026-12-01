@@ -43,6 +43,7 @@ const { uploadLogo } = await import("./(app)/settings/branding/actions");
 const { sendTestEmail } = await import("./(app)/settings/email/actions");
 const { updateNumberingSettings } = await import("./(app)/settings/numbering/actions");
 const { confirmStepUp, saveBankDetails, uploadPaymentQr } = await import("./(app)/settings/payment/actions");
+const security = await import("./(app)/settings/security/require-2fa-actions");
 const { saveEmailTemplateAction } = await import("./(app)/settings/templates/actions");
 const { completeOnboarding } = await import("./(onboarding)/onboarding/actions");
 
@@ -83,6 +84,8 @@ const CASES: { name: string; onboarded?: boolean; post: (page: Page) => Promise<
   },
   { name: "payment QR", post: (page) => uploadPaymentQr(null, form(page, { expectedVersion: "1", qr: png() })) },
   { name: "step-up prompt", post: (page) => confirmStepUp(null, form(page, { code: "123456" })) },
+  { name: "security step-up prompt", post: (page) => security.confirmStepUp(null, form(page, { code: "654321" })) },
+  { name: "require 2fa", post: (page) => security.setRequire2fa(null, form(page, { require2fa: "on" })) },
   {
     name: "numbering",
     post: (page) => updateNumberingSettings(null, form(page, { expectedVersion: "1", pattern: "X-{SEQ:4}", resetRule: "never" })),

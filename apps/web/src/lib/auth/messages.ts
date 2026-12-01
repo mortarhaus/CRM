@@ -211,6 +211,25 @@ export const STEP_UP_EXPIRED = "Your confirmation expired. Enter a new code from
 export const STEP_UP_ENROL = "Turn on two-factor authentication before you change these details.";
 export const STEP_UP_ENROL_LINK = "Go to Security settings";
 
+// /settings/security, the workspace's require_2fa switch (Phase 3 plan Task 22, Q17; builder copy).
+export const REQUIRE_2FA_HEADING = "Require two-factor sign-in";
+export const REQUIRE_2FA_INTRO =
+  "When this is on, every Admin and Owner of this workspace must use two-factor authentication. Anyone without it is sent to this page to set it up before they can do anything else. Staff are not affected.";
+export const REQUIRE_2FA_IS_ON = "Two-factor sign-in is required for Admins and Owners.";
+export const REQUIRE_2FA_IS_OFF = "Two-factor sign-in is not required.";
+export const REQUIRE_2FA_TURN_ON = "Require two-factor sign-in";
+export const REQUIRE_2FA_TURN_OFF = "Stop requiring two-factor sign-in";
+export const REQUIRE_2FA_SAVING = "Saving…";
+export const REQUIRE_2FA_TURNED_ON = "Done. Two-factor sign-in is now required for Admins and Owners.";
+export const REQUIRE_2FA_TURNED_OFF = "Done. Two-factor sign-in is no longer required.";
+export const REQUIRE_2FA_ENROL = "Turn on two-factor authentication above before you change this setting.";
+export const REQUIRE_2FA_FORBIDDEN = "Only an Owner can change this setting.";
+export const REQUIRE_2FA_FAILED = "We couldn't save this setting. Try again.";
+export const REQUIRE_2FA_MISSING_HEADING = "Admins and Owners without two-factor authentication";
+export const REQUIRE_2FA_MISSING_HINT =
+  "Once you turn this on, they will have to set it up before they can do anything else in this workspace.";
+export const REQUIRE_2FA_MISSING_NONE = "Every Admin and Owner already uses two-factor authentication.";
+
 // /settings/payment (plan Tasks 14 and 15; Q17 fields, Charlie 2026-11-22; builder copy). The QR's name follows the
 // workspace country; a workspace without a country cannot reach this page (onboarding comes first).
 export const PAYMENT_TITLE = "Bank details";

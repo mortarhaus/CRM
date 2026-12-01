@@ -37,6 +37,9 @@ const COLUMNS = getTableColumns(workspaceSettings);
 // The audit action of a bank-details or payment QR change; the owner email job reads the entry by its id.
 export const BANK_DETAILS_AUDIT_ACTION = "workspace_settings.bank_details_updated";
 
+// The audit action of a require_2fa change, on or off (plan Task 22).
+export const REQUIRE_2FA_AUDIT_ACTION = "workspace.require_2fa_changed";
+
 export class StaleSettingsError extends Error {
   constructor() {
     super("workspace_settings changed since it was read");
@@ -104,7 +107,8 @@ export async function updateSettings(
   auditAction:
     | "workspace_settings.updated"
     | "workspace_settings.onboarded"
-    | typeof BANK_DETAILS_AUDIT_ACTION = "workspace_settings.updated",
+    | typeof BANK_DETAILS_AUDIT_ACTION
+    | typeof REQUIRE_2FA_AUDIT_ACTION = "workspace_settings.updated",
   auditId?: string,
 ): Promise<WorkspaceSettings> {
   const current = await getSettings(tx, { forUpdate: true });

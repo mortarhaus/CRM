@@ -110,8 +110,15 @@ could be used once more, by a user who must sign in again anyway. The IP counter
   `require_2fa` says (spec revision 13).
 - **`require_2fa`** (per workspace, default false): when true, an Admin or Owner without 2FA is refused
   `TWO_FACTOR_REQUIRED` by every action and admin settings page, and the pages send them to `/settings/security`.
-  Staff are not affected, and nobody is signed out: the check runs on each request. No page sets the flag yet
-  (Charlie 2026-11-22: only the Owner may switch it on, with step-up; the toggle is a later PR).
+  Staff are not affected, and nobody is signed out: the check runs on each request. There is no grace period: it
+  applies from the next request after it is turned on.
+- **The `require_2fa` switch** (Phase 3 PR 7): on `/settings/security`, Owner only (`workspace.setRequire2fa`), with
+  step-up both ways (Charlie 2026-11-22 and 2026-11-30, Q17). The Owner must have 2FA on to use it (the action
+  refuses `TWO_FACTOR_REQUIRED` otherwise), so the switch cannot lock out the Owner who turns it on. Before it is
+  turned on the page lists the workspace's Admins and Owners without 2FA, by name and email (display only). The form
+  posts the value it asks for (on or off), not a toggle: a stale or repeated post that asks for the stored value
+  writes nothing. Each change is audited as `workspace.require_2fa_changed` (before and after: `require_2fa` and the
+  settings version).
 - **Workspace binding** (DECISIONS 2026-11-25): every form and bound action posts the workspace its page was rendered
   for, and `action()` refuses `WORKSPACE_CHANGED` when that value is not the session's active workspace, or is missing
   or not text. Causes: a tab left open across a workspace switch in another tab; or a page rendered by an earlier

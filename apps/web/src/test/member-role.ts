@@ -38,3 +38,19 @@ export async function setTwoFactorEnabled(email: string, enabled: boolean): Prom
     await sql.end();
   }
 }
+
+// Makes the user a member of the workspace the Owner belongs to (their one membership), for E2E before invitations
+// exist (Phase 3 plan Task 23). "member" is a system table with no RLS, owned by crm_migrator.
+export async function addMembership(email: string, ownerEmail: string, role: "owner" | "admin" | "staff"): Promise<void> {
+  const sql = postgres(migratorUrl(), { max: 1, onnotice: () => {} });
+  try {
+    const added = await sql`
+      insert into member (organization_id, user_id, role, created_at)
+      select owner_member.organization_id, (select id from "user" where email = ${email}), ${role}, now()
+      from member owner_member where owner_member.user_id = (select id from "user" where email = ${ownerEmail})
+      returning id`;
+    if (added.length !== 1) throw new Error(`expected one membership, added ${added.length}`);
+  } finally {
+    await sql.end();
+  }
+}
