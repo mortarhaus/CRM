@@ -2,6 +2,37 @@
 
 <!-- Committed. Newest at the top. One entry per decision. A settled decision is reopened only by the owner. -->
 
+## 2026-12-04 — `require_2fa` switch: on-screen wording approved
+- **Owner answer:** Charlie, 2026-12-04, chat, verbatim: "86 wording ok".
+- **Decision:** the new Security page wording of PR #86, as shown below, is approved. It closes the wording item of the 2026-12-01 "`require_2fa` switch built" entry.
+- **Does not cover:** the recovery question for an Owner who loses the authenticator (still open); the builder choices of the 2026-12-01 entry; the reused step-up and workspace-changed messages, which were not changed; any other PR.
+- **Why:** user-visible copy needs the owner's yes before it ships.
+- **Alternatives rejected:** none raised.
+- **Scope / affects:** `apps/web/src/lib/auth/messages.ts` (`REQUIRE_2FA_*`), `apps/web/src/app/(app)/settings/security/page.tsx`.
+- **Versions:** none.
+- **Exception to a rule?** no.
+- **Decided by:** owner (Charlie, 2026-12-04).
+- **As shown (builder, 2026-12-04; "Only an Owner sees this section"):**
+
+| Where it shows | Wording |
+|---|---|
+| Section heading | Require two-factor sign-in |
+| Explanation | When this is on, every Admin and Owner of this workspace must use two-factor authentication. Until they set it up on this page, they can't make changes in this workspace or open its other pages. They can still switch workspace and sign out. Staff are not affected. |
+| Status, when on | Two-factor sign-in is required for Admins and Owners. |
+| Status, when off | Two-factor sign-in is not required. |
+| List heading (while off) | Admins and Owners without two-factor authentication |
+| Note above the list | Once you turn this on, they can't make changes in this workspace or open its other pages until they set it up. |
+| Each person in the list | {name} ({email}) |
+| When nobody is missing it | Every Admin and Owner already uses two-factor authentication. |
+| Button to turn on | Require two-factor sign-in |
+| Button to turn off | Stop requiring two-factor sign-in |
+| Button while saving | Saving… |
+| After turning on | Done. Two-factor sign-in is now required for Admins and Owners. |
+| After turning off | Done. Two-factor sign-in is no longer required. |
+| Owner without two-factor sign-in | Turn on two-factor authentication above before you change this setting. |
+| Someone who isn't an Owner tries to save | Only an Owner can change this setting. |
+| Save fails | We couldn't save this setting. Try again. |
+
 ## 2026-12-01 — `require_2fa` switch built (Phase 3 PR 7a): builder choices; wording not yet approved
 - **Decision:** builder choices where the plan (Tasks 22 and 23) and Q17 are silent. (1) The form posts the value it asks for (on or off), not a toggle; a post asking for the stored value writes and audits nothing, so there is no version check. (2) Step-up is checked on every post. (3) An Owner without 2FA is refused `TWO_FACTOR_REQUIRED`, so the Owner who turns the switch on cannot be locked out by it. (4) The section is shown to Owners only; a refusal hides it and never redirects (`/settings/security` is where refused Admins are sent). (5) The list of Admins and Owners without 2FA shows name and email, and is read only while the switch is off. (6) Audit `workspace.require_2fa_changed`, before and after `require_2fa` and the settings version. (7) The shared step-up prompt takes an optional heading level (3 on this page).
 - **Not decided (owner):** the new on-screen wording (`apps/web/src/lib/auth/messages.ts`, `REQUIRE_2FA_*`) is builder copy; the list itself is still the builder proposal of 2026-11-30, now built; recovery for an Owner who loses the authenticator: sign-in with a recovery code works, but step-up needs an authenticator code and no page offers turning 2FA off or setting up a new authenticator, so today only another Owner can change the switch (runbook `phase-1-security.md`).
