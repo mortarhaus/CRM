@@ -194,6 +194,10 @@ const SERVER_ACTIONS: Record<string, Record<string, { bound: string } | { exempt
     startTwoFactorAction: { exempt: `${FORWARDER}the user's own 2FA enrolment.` },
     confirmTwoFactorAction: { exempt: `${FORWARDER}the user's own 2FA enrolment.` },
   },
+  "apps/web/src/app/(app)/settings/security/require-2fa-actions.ts": {
+    confirmStepUp: { bound: "security step-up prompt" },
+    setRequire2fa: { bound: "require 2fa" },
+  },
   "apps/web/src/app/(app)/settings/templates/actions.ts": { saveEmailTemplateAction: { bound: "email template" } },
   "apps/web/src/app/(app)/workspaces/actions.ts": {
     createWorkspaceAction: { exempt: `${FORWARDER}creates a new workspace, rendered for none.` },

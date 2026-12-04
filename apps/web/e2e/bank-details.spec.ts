@@ -12,6 +12,7 @@ import {
   STEP_UP_CONFIRMED,
   STEP_UP_ENROL,
   STEP_UP_EXPIRED,
+  STEP_UP_HEADING,
   WRONG_CODE,
 } from "../src/lib/auth/messages";
 import { getMessage, searchMessages } from "../src/test/mailpit";
@@ -115,6 +116,8 @@ async function openAsOwner(page: Page, workspace: string): Promise<Owner> {
   await expect(page.getByRole("status")).toHaveText("Two-factor authentication is on.");
   await page.goto("/settings/payment");
   await expect(page.getByRole("heading", { level: 1, name: "Bank details" })).toBeVisible();
+  // The prompt's default heading level (FE-06): a section of its own under the page's h1.
+  await expect(page.getByRole("heading", { level: 2, name: STEP_UP_HEADING })).toBeVisible();
   return { email, workspace, totp, used };
 }
 

@@ -35,6 +35,7 @@ export {
   getMembership,
   getWorkspaceName,
   healWorkspaceSettings,
+  listAdminsWithoutTwoFactor,
   listOwnerIds,
   listWorkspaceIds,
   WORKSPACE_ROLES,
